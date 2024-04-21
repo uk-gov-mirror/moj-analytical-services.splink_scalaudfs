@@ -2,11 +2,11 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>uk.gov.moj.dash.linkage</groupId>
   <artifactId>scala-udf-similarity</artifactId>
-  <version>0.1.1</version>
+  <version>0.1.1-scala2.13</version>
   <properties>
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
-    <scala.version>2.12.14</scala.version>
+    <scala.version>2.13.13</scala.version>
     <scala.compat.version>2.12</scala.compat.version>
     <encoding>UTF-8</encoding>
   </properties>
@@ -47,16 +47,22 @@
     <dependency>
       <groupId>org.scalatest</groupId>
       <artifactId>scalatest_${scala.compat.version}</artifactId>
-      <version>3.1.0</version>
+      <version>3.2.0</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.scalactic</groupId>
       <artifactId>scalactic_${scala.compat.version}</artifactId>
-      <version>3.0.5</version>
+      <version>3.2.18</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+    <groupId>com.twitter</groupId>
+    <artifactId>chill_2.13</artifactId>
+    <version>0.10.0</version>
+    </dependency>
   </dependencies>
+
 
   <build>
     <sourceDirectory>src/main/scala</sourceDirectory>
@@ -101,24 +107,6 @@
         <configuration>
           <skipTests>true</skipTests>
         </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.scalatest</groupId>
-        <artifactId>scalatest-maven-plugin</artifactId>
-        <version>1.0</version>
-        <configuration>
-          <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
-          <junitxml>.</junitxml>
-          <filereports>WDF TestSuite.txt</filereports>
-        </configuration>
-        <executions>
-          <execution>
-            <id>test</id>
-            <goals>
-              <goal>test</goal>
-            </goals>
-          </execution>
-        </executions>
       </plugin>
     </plugins>
   </build>
